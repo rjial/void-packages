@@ -4730,4 +4730,6 @@ libcutefish-packagekit-client.so.1 cutefish-framework-1.0_1
 libcutefish-pdf.so.1 cutefish-framework-1.0_1
 libcutefish-powerprofiles-client.so.1 cutefish-framework-1.0_1
 libcutefish-timedate-client.so.1 cutefish-framework-1.0_1
+libcutefish-toolkit-base.so.1 cutefish-toolkit-1.0_1
+libcutefish-toolkit.so.1 cutefish-toolkit-1.0_1
 libcutefish-upower-client.so.1 cutefish-framework-1.0_1
