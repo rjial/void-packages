@@ -1,0 +1,23 @@
+# Template file for 'cutefish-core'
+pkgname=cutefish-core
+version=1.0
+revision=1
+_commit=e2787e24b88439619d2daacdf41854ba5219fc9a
+wrksrc="cutefish-core-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr"
+hostmakedepends="cmake ninja pkg-config gettext wayland-protocols"
+makedepends="cutefish-toolkit cutefish-framework wayland-devel ffmpeg6-devel
+ libva-devel libdrm-devel libgbm-devel elogind-devel fontconfig-devel icu-devel
+ pipewire-devel"
+depends="cutefish-toolkit cutefish-framework elogind"
+short_desc="Session, system services and helpers for Cutefish desktop"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/cutefish-core"
+distfiles="https://codeload.github.com/cutefishos/cutefish-core/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=82ce291d54e215adfe62879a4fa62badbb968287851f0d9fdeb054f26279247a
+
+post_install() {
+	vlicense LICENSE
+}
