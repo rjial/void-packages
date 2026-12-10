@@ -1,6 +1,6 @@
 # Template file for 'opencode-desktop-bin'
 pkgname=opencode-desktop-bin
-version=2.0.16
+version=2.4.5
 revision=1
 archs="x86_64 aarch64"
 depends="gtk+3 libnotify nss libXScrnSaver libXtst xdg-utils at-spi2-core
@@ -18,13 +18,13 @@ case "$XBPS_TARGET_MACHINE" in
 x86_64)
 	distfiles="https://opencode.ai/files/bin/${version}/opencode-desktop-linux-amd64.deb
 	 https://raw.githubusercontent.com/anomalyco/opencode/v${version}/LICENSE>opencode-desktop-${version}-LICENSE.txt"
-	checksum="55d6c0bcbc2a5726aeea4491fd50c37eac5a24828db7f2b4e91d950d3b2f5f71
+	checksum="a26e0cb1602ce0b1618f4b2128f2a009dadf99435c853c2d6ed0e24278a0f508
 	 625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
 	;;
 aarch64)
 	distfiles="https://opencode.ai/files/bin/${version}/opencode-desktop-linux-arm64.deb
 	 https://raw.githubusercontent.com/anomalyco/opencode/v${version}/LICENSE>opencode-desktop-${version}-LICENSE.txt"
-	checksum="51e080f010709f4168fa82b65f896e2d99474d8e9d9042f0f2a903e4ef61a740
+	checksum="86fb4ff8c161899e93b446dfdf5ac9d0c2788d0a6bc66adf03593a410b5eb561
 	 625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
 	;;
 esac
