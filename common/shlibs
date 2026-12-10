@@ -4717,3 +4717,17 @@ libqjs.so.0 libquickjs-ng-0.18.0_1
 libsstp_api-0.so sstp-client-1.0.20_1
 libggml.so.1 ggml-1.2.0_1
 libggml-base.so.1 ggml-1.2.0_1
+libcutefish-accounts-client.so.1 cutefish-framework-1.0_1
+libcutefish-appearance-client.so.1 cutefish-framework-1.0_1
+libcutefish-audio-client.so.1 cutefish-framework-1.0_1
+libcutefish-bluez-client.so.1 cutefish-framework-1.0_1
+libcutefish-display-client.so.1 cutefish-framework-1.0_1
+libcutefish-files-thumbnails.so.1 cutefish-framework-1.0_1
+libcutefish-files.so.1 cutefish-framework-1.0_1
+libcutefish-fprint-client.so.1 cutefish-framework-1.0_1
+libcutefish-networkmanager-client.so.1 cutefish-framework-1.0_1
+libcutefish-packagekit-client.so.1 cutefish-framework-1.0_1
+libcutefish-pdf.so.1 cutefish-framework-1.0_1
+libcutefish-powerprofiles-client.so.1 cutefish-framework-1.0_1
+libcutefish-timedate-client.so.1 cutefish-framework-1.0_1
+libcutefish-upower-client.so.1 cutefish-framework-1.0_1

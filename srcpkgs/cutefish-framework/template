@@ -1,0 +1,26 @@
+# Template file for 'cutefish-framework'
+pkgname=cutefish-framework
+version=1.0
+revision=1
+_commit=0378ba375581b7e8426ee4ff29062e2578805f44
+wrksrc="cutefish-framework-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
+hostmakedepends="cmake ninja pkg-config git curl tar"
+makedepends="cutefish-toolkit elogind-devel icu-devel pipewire-devel fontconfig-devel
+ freetype-devel harfbuzz-devel libopenjpeg2-devel libjpeg-turbo-devel zlib-devel
+ lcms2-devel highway-devel abseil-cpp-devel"
+short_desc="System-service clients, file operations and PDF library for Cutefish"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/cutefish-framework"
+distfiles="https://codeload.github.com/cutefishos/cutefish-framework/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=cd358647ff802853c999f29ce9979e927926e4a8f5ee2ee12abf7996c7b8e9f3
+
+post_extract() {
+	./scripts/fetch-pdfium.sh
+}
+
+post_install() {
+	vlicense LICENSE
+}
