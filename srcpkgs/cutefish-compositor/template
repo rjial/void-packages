@@ -1,0 +1,23 @@
+# Template file for 'cutefish-compositor'
+pkgname=cutefish-compositor
+version=1.0
+revision=1
+_commit=bcbb039edfd4ac0bf2f5ccb628cbe3800ac86bb3
+wrksrc="cutefish-compositor-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
+hostmakedepends="cmake ninja pkg-config wayland-protocols"
+makedepends="cutefish-toolkit cutefish-framework wayland-devel libseat-devel libdrm-devel
+ libgbm-devel MesaLib-devel libxkbcommon-devel libinput-devel eudev-libudev-devel
+ fontconfig-devel freetype-devel harfbuzz-devel icu-devel pam-devel libxcb-devel
+ xcb-util-devel pipewire-devel"
+short_desc="Wayland compositor and desktop shell for Cutefish"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/cutefish-compositor"
+distfiles="https://codeload.github.com/cutefishos/cutefish-compositor/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=c8f3b9cc0ee687550a440a4a176438462ca0c9517011cabf890089d7036e1574
+
+post_install() {
+	vlicense LICENSE
+}
