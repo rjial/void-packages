@@ -1,6 +1,6 @@
 # Template file for 'claude-desktop'
 pkgname=claude-desktop
-version=19.9903.1
+version=19.39161.4
 revision=1
 archs="x86_64 aarch64"
 depends="libnotify xdg-utils at-spi2-core libuuid libsecret hicolor-icon-theme
@@ -23,11 +23,11 @@ _baseurl="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/clau
 case "$XBPS_TARGET_MACHINE" in
 x86_64)
 	distfiles="${_baseurl}/claude-desktop_${version}_amd64.deb"
-	checksum=8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3
+	checksum=ddd61c133cdafbc7b025a6ef030efe71c2fc99fb78bab394f346dba8a4a686a5
 	;;
 aarch64)
 	distfiles="${_baseurl}/claude-desktop_${version}_arm64.deb"
-	checksum=7bf6ae490c122f41d1ee5a7af7d4c035e87c44eebe346baab8e19bc2153194c0
+	checksum=fa8e899133d9e52571f5feb9e8982fa92151b600947d5c7e4ee49bb0b1d49cf5
 	;;
 esac
 

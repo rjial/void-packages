@@ -1,6 +1,6 @@
 # Template file for 'vscode-bin'
 pkgname=vscode-bin
-version=1.150.0
+version=1.151.1
 revision=1
 archs="x86_64 aarch64"
 depends="alsa-lib gtk+3 gnupg libnotify libsecret libxkbfile libXScrnSaver
@@ -18,11 +18,11 @@ repository=nonfree
 case "$XBPS_TARGET_MACHINE" in
 x86_64)
 	distfiles="https://update.code.visualstudio.com/${version}/linux-x64/stable>vscode-bin-${version}_x64.tar.gz"
-	checksum=eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105
+	checksum=c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255
 	;;
 aarch64)
 	distfiles="https://update.code.visualstudio.com/${version}/linux-arm64/stable>vscode-bin-${version}_arm64.tar.gz"
-	checksum=5aba3c2d13be3700f0b69e33468d63b9be8eccd1e23b5b7d4dcb3162389b1858
+	checksum=29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404
 	;;
 esac
 
