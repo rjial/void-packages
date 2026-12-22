@@ -1,8 +1,8 @@
 # Template file for 'cutefish-compositor'
 pkgname=cutefish-compositor
 version=1.0
-revision=1
-_commit=bcbb039edfd4ac0bf2f5ccb628cbe3800ac86bb3
+revision=4
+_commit=d78ba8b01b8d3d5e114c11e24dfc251aeb248a63
 wrksrc="cutefish-compositor-${_commit}"
 build_style=cmake
 configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
@@ -16,8 +16,15 @@ maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
 license="BSD-3-Clause"
 homepage="https://github.com/cutefishos/cutefish-compositor"
 distfiles="https://codeload.github.com/cutefishos/cutefish-compositor/tar.gz/${_commit}>${_commit}.tar.gz"
-checksum=c8f3b9cc0ee687550a440a4a176438462ca0c9517011cabf890089d7036e1574
+checksum=29ff8f959a9ca51e8d49bbb61c8fd7f39baf0b15205203226b46de83a394c06e
 
 post_install() {
 	vlicense LICENSE
+	# Void uses system-auth, not Debian's common-auth. Upstream picks the PAM
+	# variant from the host at build time, but xbps-src's chroot has neither
+	# file, so it defaults to the common-auth stack and lock-screen auth always
+	# fails. Install the system-auth (Fedora) variants instead.
+	vinstall data/cutefish-auth-fedora 644 etc/pam.d cutefish-auth
+	vinstall data/cutefish-auth-fingerprint-fedora 644 etc/pam.d \
+		cutefish-auth-fingerprint
 }
