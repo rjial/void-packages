@@ -1,0 +1,40 @@
+# Template file for 'mercury-bin'
+pkgname=mercury-bin
+version=0.4.0
+revision=1
+archs="x86_64"
+depends="gtk+3 alsa-lib"
+short_desc="Native Rust desktop app and agent engine for Hermes (official binary)"
+maintainer="Rizal Abdul Basith <rizalabdulbasith@maxxitani.id>"
+license="MIT"
+homepage="https://github.com/itsflownium/mercury-hermes-rust-rewrite"
+changelog="https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases"
+distfiles="https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v${version}/Mercury-linux-x86_64.tar.gz"
+checksum="8fbf2b179d9bf2cb677d73e584fe425b07060d40012ba954d75f7d479ff4a39e"
+wrksrc="Mercury"
+conflicts="mercury>=0"
+nostrip=yes
+noshlibprovides=yes
+noverifyrdeps=yes
+python_version=3
+
+do_install() {
+	# Relocatable self-contained bundle; keep bin/lib/share intact.
+	# The binary resolves its runtime via RUNPATH $ORIGIN/../lib/mercury,
+	# so a symlink from /usr/bin preserves $ORIGIN resolution.
+	vmkdir usr/lib/mercury
+	cp -a bin lib share "${DESTDIR}/usr/lib/mercury/"
+
+	vmkdir usr/bin
+	ln -s ../lib/mercury/bin/mercury "${DESTDIR}/usr/bin/mercury"
+
+	vmkdir usr/share/applications
+	ln -s /usr/lib/mercury/share/applications/io.github.itsflownium.mercury.desktop \
+		"${DESTDIR}/usr/share/applications/io.github.itsflownium.mercury.desktop"
+
+	vmkdir usr/share/icons/hicolor/512x512/apps
+	ln -s /usr/lib/mercury/share/icons/hicolor/512x512/apps/io.github.itsflownium.mercury.png \
+		"${DESTDIR}/usr/share/icons/hicolor/512x512/apps/io.github.itsflownium.mercury.png"
+
+	vlicense share/licenses/mercury/Mercury-LICENSE LICENSE
+}
