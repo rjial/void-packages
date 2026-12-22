@@ -1,0 +1,23 @@
+# Template file for 'cutefish-filemanager'
+pkgname=cutefish-filemanager
+version=1.0
+revision=2
+_commit=1cb9d9d44581e341a1d340f6c4d8c864bb06cd0f
+wrksrc="filemanager-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
+hostmakedepends="cmake ninja pkg-config gettext"
+makedepends="cutefish-toolkit cutefish-framework icu-devel fuse3-devel libssh-devel
+ samba-devel libmtp-devel eudev-libudev-devel zlib-devel bzip2-devel liblzma-devel
+ lzfse-devel libzip-devel libarchive-devel libcurl-devel"
+depends="cutefish-toolkit cutefish-framework"
+short_desc="File manager for the Cutefish desktop"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/filemanager"
+distfiles="https://codeload.github.com/cutefishos/filemanager/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=8f4e50695bc7d5c06481e68829bf5e9904f413b655732549adac3bfe8b7ecdc6
+
+post_install() {
+	vlicense LICENSE
+}
