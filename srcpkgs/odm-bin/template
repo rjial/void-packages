@@ -1,0 +1,28 @@
+# Template file for 'odm-bin'
+pkgname=odm-bin
+version=0.4.0
+revision=1
+archs="x86_64 aarch64"
+short_desc="Segmented, resumable download manager (official binary)"
+maintainer="Rizal Abdul Basith <rizalabdulbasith@maxxitani.id>"
+license="MIT"
+homepage="https://github.com/troke12/odm"
+changelog="https://github.com/troke12/odm/releases"
+conflicts="odm>=0"
+nostrip=yes
+
+case "$XBPS_TARGET_MACHINE" in
+x86_64)
+	distfiles="https://github.com/troke12/odm/releases/download/v${version}/odm-linux-amd64.tar.gz"
+	checksum="d14f9db605bfd3bb15bd7cbe694319ef010fb1f2d7d4a38b033cfdc4f7ab9483"
+	;;
+aarch64)
+	distfiles="https://github.com/troke12/odm/releases/download/v${version}/odm-linux-arm64.tar.gz"
+	checksum="66708c656da6e7a18a5c4cebc287e51cec9ad474b17ffbc5797b6ef2c85fc739"
+	;;
+esac
+
+do_install() {
+	vbin odm
+	vlicense LICENSE
+}
