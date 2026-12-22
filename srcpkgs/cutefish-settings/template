@@ -1,0 +1,23 @@
+# Template file for 'cutefish-settings'
+pkgname=cutefish-settings
+version=1.0
+revision=2
+_commit=2b1163e93278c86ee4ae0370ab0e06dfc084d42d
+wrksrc="settings-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
+hostmakedepends="cmake ninja pkg-config gettext"
+makedepends="cutefish-toolkit cutefish-framework elogind-devel fontconfig-devel
+ icu-devel expat-devel libxkbcommon-devel libXcursor-devel libxcrypt-devel
+ pipewire-devel"
+depends="cutefish-toolkit cutefish-framework"
+short_desc="Settings application for Cutefish desktop"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/settings"
+distfiles="https://codeload.github.com/cutefishos/settings/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=c8a17418217f940cc30d2ad44021e2c62db49c58c73865327ea87d9aa5a6fea4
+
+post_install() {
+	vlicense LICENSE
+}
