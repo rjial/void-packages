@@ -1,0 +1,19 @@
+# Template file for 'cutefish-icons'
+pkgname=cutefish-icons
+version=1.0
+revision=1
+_commit=e8cd78d458b1405aa50afa1074c360eed7d7faf5
+wrksrc="icons-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr"
+hostmakedepends="cmake ninja"
+short_desc="Default icon theme for the Cutefish desktop"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/cutefishos/icons"
+distfiles="https://codeload.github.com/cutefishos/icons/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=36524317d56a345b1892da95e403123e18b1b0fd3cf3d447a0c8cdde4b794b1a
+
+post_install() {
+	vlicense LICENSE
+}
