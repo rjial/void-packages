@@ -1,0 +1,21 @@
+# Template file for 'cutefish-system-monitor'
+pkgname=cutefish-system-monitor
+version=1.0
+revision=2
+_commit=30991b89ad2345632716cc5d8ff7b3cb9a1e3ad1
+wrksrc="system-monitor-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
+hostmakedepends="cmake ninja pkg-config gettext"
+makedepends="cutefish-toolkit icu-devel"
+depends="cutefish-toolkit"
+short_desc="System monitor for the Cutefish desktop"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/system-monitor"
+distfiles="https://codeload.github.com/cutefishos/system-monitor/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=ad6722766ef1e922e719669a539dca7adbe4a88e8f3d20407b6a9417e6c805b4
+
+post_install() {
+	vlicense LICENSE
+}
