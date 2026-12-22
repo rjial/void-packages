@@ -1,0 +1,21 @@
+# Template file for 'nohang'
+pkgname=nohang
+version=0.3.0
+revision=1
+build_style=gnu-makefile
+make_build_target=""
+make_install_target="base"
+make_install_args="PREFIX=/usr SBINDIR=/usr/bin SYSCONFDIR=/etc"
+depends="python3"
+short_desc="Sophisticated low memory handler for Linux"
+maintainer="Rizal Abdul Basith <rjial@void.local>"
+license="MIT"
+homepage="https://github.com/hakavlad/nohang"
+distfiles="https://github.com/hakavlad/${pkgname}/archive/v${version}.tar.gz"
+checksum=6415b1ffcc6f9d811ce8b1cc827a551c344c9d15f55831440183d0a0210ed1d5
+
+post_install() {
+	vsv nohang
+	vsv nohang-desktop
+	vlicense LICENSE
+}
