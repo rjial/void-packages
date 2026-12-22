@@ -1,0 +1,53 @@
+Do not recreate the toggle-app-list Win+Space binding on dismiss when the
+launcher was driven from a different binding (e.g. a user custom command on
+Win+Space). Previously restoreCompositorShortcut() unconditionally added
+toggle-app-list=Win+Space every time the window closed, overwriting the
+user's own custom-command binding on the same key: it worked once, then
+Win+Space fell back to the native application list. Only give the key back
+when it was actually borrowed from the compositor's app list.
+
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -126,21 +126,32 @@
+     // addAccelerator puts the user's own binding back afterwards.
+     void takeCompositorShortcut()
+     {
++        m_borrowedAppList = false;
+         if (!m_shortcuts)
+             return;
+         auto reply = m_shortcuts->call("removeAccelerator",
+                                        std::string("toggle-app-list"),
+                                        uint32_t(kSpaceKeysym),
+                                        uint32_t(kSuperModifier));
+-        if (reply.isError())
++        if (reply.isError()) {
+             std::fprintf(stderr, "spotfish: removeAccelerator: %s\n",
+                          reply.error().message.c_str());
++            return;
++        }
++        // Only treat Win+Space as ours to give back if it really was bound to
++        // the compositor's application list. When the launcher is driven from
++        // some other binding (for example a user custom command on Win+Space),
++        // there is nothing to restore, and recreating toggle-app-list on
++        // dismiss would steal the key from that binding.
++        const std::string result = reply.value<std::string>().value_or("");
++        m_borrowedAppList = result.find("success") != std::string::npos;
+     }
+ 
+     void restoreCompositorShortcut()
+     {
+-        if (!m_shortcuts)
++        if (!m_shortcuts || !m_borrowedAppList)
+             return;
++        m_borrowedAppList = false;
+         // Clear any existing binding first so addAccelerator does not report
+         // a conflict (space may already have a user binding). Then restore the
+         // compositor's own binding for toggle-app-list.
+@@ -160,6 +171,7 @@
+ 
+     cutefish::ui::Application& m_app;
+     bool m_daemonMode = false;
++    bool m_borrowedAppList = false;
+     spotlight::SearchEngine m_searchEngine;
+     std::unique_ptr<cutefish::base::dbus::Object> m_dbusObject;
+     std::unique_ptr<spotlight::SpotlightWindow> m_window;

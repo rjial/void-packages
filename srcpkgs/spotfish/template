@@ -1,0 +1,27 @@
+# Template file for 'spotfish'
+pkgname=spotfish
+version=0.1.0
+revision=3
+_commit=61871fdfdd07f9cec1945ca557c41833157421e7
+wrksrc="spotfish-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr"
+hostmakedepends="cmake ninja pkg-config gettext"
+makedepends="cutefish-toolkit cutefish-framework"
+depends="cutefish-toolkit cutefish-framework python3"
+short_desc="Spotlight-style application and file launcher for Cutefish"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/Seeleck/spotfish"
+distfiles="https://codeload.github.com/Seeleck/spotfish/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=bfb5c5f4b0ffd5a37b479156dee1d921369fb140127aa0f65c68dd67d6c5ddaf
+# Test suite drives the launcher window through the Cutefish toolkit TestDriver,
+# which needs a display the build chroot does not provide.
+make_check=no
+
+post_install() {
+	vlicense LICENSE
+	# Start the launcher daemon at login so its shortcut is live from the
+	# first moment, without opening SpotFish by hand.
+	vinstall "${FILESDIR}/spotfish-daemon.desktop" 644 /etc/xdg/autostart
+}

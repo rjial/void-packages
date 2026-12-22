@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SpotFish daemon
+Comment=Keep the SpotFish launcher resident so its shortcut responds at once
+Exec=spotfish --daemon
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=Cutefish;
