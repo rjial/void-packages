@@ -1,0 +1,22 @@
+# Template file for 'xdg-desktop-portal-cutefish'
+pkgname=xdg-desktop-portal-cutefish
+version=1.0
+revision=2
+_commit=00b5828a55b5f103cfbe84dc91ee7011c965b1bb
+wrksrc="xdg-desktop-portal-cutefish-${_commit}"
+build_style=cmake
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF"
+hostmakedepends="cmake ninja pkg-config wayland-devel wayland-protocols"
+makedepends="cutefish-toolkit elogind-devel pipewire-devel wayland-devel
+ libgbm-devel libdrm-devel"
+depends="xdg-desktop-portal cutefish-toolkit"
+short_desc="xdg-desktop-portal backend for the Cutefish desktop"
+maintainer="Rizal Abdul Basith <rjial@users.noreply.github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/cutefishos/xdg-desktop-portal-cutefish"
+distfiles="https://codeload.github.com/cutefishos/xdg-desktop-portal-cutefish/tar.gz/${_commit}>${_commit}.tar.gz"
+checksum=6b7a4a2faf595d84b39ff7c4b17673291e47cb7cd1509bdea59bc5affe9293d6
+
+post_install() {
+	vlicense LICENSE
+}
