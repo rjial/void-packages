@@ -1,0 +1,37 @@
+# Template file for 'zeroclaw-bin'
+pkgname=zeroclaw-bin
+version=0.8.4
+revision=1
+archs="x86_64 aarch64"
+short_desc="Private, local AI assistant that runs on your machine (official binary)"
+maintainer="Rizal Abdul Basith <rizalabdulbasith@maxxitani.id>"
+license="MIT, Apache-2.0"
+homepage="https://github.com/zeroclaw-labs/zeroclaw"
+changelog="https://github.com/zeroclaw-labs/zeroclaw/releases"
+conflicts="zeroclaw>=0"
+nostrip=yes
+
+case "$XBPS_TARGET_MACHINE" in
+x86_64)
+	distfiles="https://github.com/zeroclaw-labs/zeroclaw/releases/download/v${version}/zeroclaw-x86_64-unknown-linux-gnu.tar.gz
+	 https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v${version}/LICENSE-MIT>zeroclaw-bin-${version}-LICENSE-MIT.txt
+	 https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v${version}/LICENSE-APACHE>zeroclaw-bin-${version}-LICENSE-APACHE.txt"
+	checksum="4a63c72dd4bf64d4d669778040e1578886a731fc527ef1a5b0aef1d18f6b29d9
+	 69ad6d0b3c96424e823dd77c3625682fefbf7cc2871a624fa38f5d762c4bcc94
+	 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+	;;
+aarch64)
+	distfiles="https://github.com/zeroclaw-labs/zeroclaw/releases/download/v${version}/zeroclaw-aarch64-unknown-linux-gnu.tar.gz
+	 https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v${version}/LICENSE-MIT>zeroclaw-bin-${version}-LICENSE-MIT.txt
+	 https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v${version}/LICENSE-APACHE>zeroclaw-bin-${version}-LICENSE-APACHE.txt"
+	checksum="aa2cc3c947c7368059fcaf0b9bf636c4ab657abd6aaf63b2406ea0c7e404f5b3
+	 69ad6d0b3c96424e823dd77c3625682fefbf7cc2871a624fa38f5d762c4bcc94
+	 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+	;;
+esac
+
+do_install() {
+	vbin zeroclaw
+	vlicense "zeroclaw-bin-${version}-LICENSE-MIT.txt" LICENSE-MIT
+	vlicense "zeroclaw-bin-${version}-LICENSE-APACHE.txt" LICENSE-APACHE
+}
