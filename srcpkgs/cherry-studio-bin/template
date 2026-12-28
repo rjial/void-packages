@@ -1,6 +1,6 @@
 # Template file for 'cherry-studio-bin'
 pkgname=cherry-studio-bin
-version=2.2.9
+version=2.2.12
 revision=1
 archs="x86_64 aarch64"
 depends="gtk+3 libnotify nss libXScrnSaver libXtst xdg-utils at-spi2-core
@@ -18,13 +18,13 @@ case "$XBPS_TARGET_MACHINE" in
 x86_64)
 	distfiles="https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-linux-x64.deb
 	 https://raw.githubusercontent.com/CherryHQ/cherry-studio/v${version}/LICENSE>cherry-studio-${version}-LICENSE.txt"
-	checksum="379ef12585a36a806f7b5e628d58b79bb5c030e97abae072da265dc2b38193b5
+	checksum="1ed4ab7a669be81af555e6dd241f5d754e968a7ad6cccac7b2bcb065044c3bcf
 	 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
 	;;
 aarch64)
 	distfiles="https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-linux-arm64.deb
 	 https://raw.githubusercontent.com/CherryHQ/cherry-studio/v${version}/LICENSE>cherry-studio-${version}-LICENSE.txt"
-	checksum="714f8e34448d417e46a88fd98dccbe5903ebf09f62b497a6e027a7e089652b82
+	checksum="16357655857e18f2295b20832b78c50b2d5e9c7dc3cceaf1a7fd3b405614c01c
 	 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
 	;;
 esac
